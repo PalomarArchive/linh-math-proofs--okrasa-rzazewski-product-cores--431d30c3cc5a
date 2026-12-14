@@ -1,18 +1,32 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
-title: "Direct Products of Incomparable Indecomposable Cores Need Not Be Cores"
+title: "Disproof of Conjecture 3 of Okrasa and Rzążewski via Fiber-Pinned Direct Products"
 version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "Okrasa and Rzą\\.zewski (2021) conjectured that the direct product H_1 × H_2 of any two connected, directly indecomposable, incomparable cores H_1 and H_2 must again be a core. We disprove this conjecture with an explicit 34-vertex construction: letting M be the 11-vertex Grötzsch graph with Mycielski apex w, the graph B obtained from K_3 × M by adjoining a single vertex adjacent to the 3-vertex fiber V(K_3) × \\w\\ is a connected, directly indecomposable core incomparable with K_3, whereas K_3 × B retracts onto a 33-vertex subgraph isomorphic to K_3 × M."
+abstract: "We disprove Conjecture 3 of Okrasa and Rzążewski (SIAM J. Comput., 2021; arXiv:1906.08371), which asserts that the direct product H₁ × H₂ of any two connected, directly indecomposable, homomorphically incomparable cores is again a core. Starting from any finite, connected, triangle-free simple graph M with chromatic number χ(M) ≥ 4 and any vertex w ∈ V(M), we adjoin a single vertex z to K₃ × M adjacent precisely to the fiber K₃ × w and pass to the core B of the resulting graph. Product-colouring rigidity of K₃ × M forces χ(B) ≥ 4 and pins z together with all three vertices of K₃ × w inside B. Consequently deg_B(z) = 3, which blocks any nontrivial direct factorization of B, whereas the pinned fiber allows a non-injective fiber-collapse endomorphism of K₃ × B. Taking M to be the 11-vertex Grötzsch graph yields a counterexample pair (K₃, B) with |V(B)| ≤ 34."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/okrasa-rzazewski-product-cores"
-date-released: "2026-12-11"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.24878135"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24878135"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "graph homomorphisms"
+  - "graph cores"
+  - "direct product of graphs"
+  - "indecomposable graphs"
+  - "Grötzsch graph"
+  - "product colouring"
 references:
   - type: article
     title: "Fine-grained complexity of the graph homomorphism problem for bounded-treewidth graphs"

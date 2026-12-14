@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[
+  pdftitle={Overview: Disproof of Conjecture 3 of Okrasa and Rzazewski},
+  pdfauthor={Linh V. H. Le},
+  hidelinks
+]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Disproof of Conjecture~3 of Okrasa and Rz\k{a}\.{z}ewski}\\[4pt]
+  {\normalsize Overview of the Research Note \quad$\cdot$\quad Linh V. H. Le (Unaffiliated, USA)}
+\end{center}
+
+\vspace{2pt}
+\hrule
+\vspace{8pt}
+
+\textbf{Result.}
+Conjecture~3 of Okrasa and Rz\k{a}\.{z}ewski (\emph{SIAM J. Comput.} 50(2), 2021; arXiv:1906.08371, Section~5) predicts that the direct product $H_1 \times H_2$ of any two finite, connected, directly indecomposable, homomorphically incomparable cores is again a core.
+We refute this by a general construction: for \emph{any} finite, connected, triangle-free graph $M$ with $\chi(M) \ge 4$ and any $w \in V(M)$, adjoin one apex $z$ to $K_3 \times M$ adjacent solely to the fiber $K_3 \times \{w\}$, and let $B$ be the core of the resulting graph $B_0(M, w)$.
+Then $K_3$ and $B$ satisfy every hypothesis of Conjecture~3, with $|V(B)| \le 3|V(M)| + 1$, yet $K_3 \times B$ is not a core.
+Setting $M$ to the $11$-vertex Gr\"otzsch graph gives a counterexample pair $(K_3, B)$ on $3$ and at most $34$ vertices.
+
+\textbf{Why prior checks missed it.}
+Exhaustive searches in the source paper confirmed that $K_3 \times H$ is a core for the Gr\"otzsch, Chv\'atal, and Brinkmann graphs and all $4$-vertex-critical triangle-free graphs on at most $14$ vertices, while parallels to Hedetniemi's conjecture point toward huge exponential graphs at chromatic number at least $5$.
+Pinning a single fiber of $K_3 \times M$ for the Gr\"otzsch graph $M$ instead yields a $34$-vertex extension $B_0(M, w)$ whose core $B$ has $|V(B)| \le 34$, falling outside the $14$-vertex $4$-vertex-critical search range without needing high chromatic number or exponential constructions.
+
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[
+  >=Stealth,
+  vtx/.style={circle,draw=black,fill=white,inner sep=1.7pt,minimum size=5.5pt},
+  pinvtx/.style={circle,draw=black!85,fill=blue!18,inner sep=1.7pt,minimum size=5.5pt},
+  apex/.style={circle,draw=red!70!black,fill=red!18,inner sep=1.8pt,minimum size=6.5pt},
+  box/.style={draw=black!45,rounded corners=4pt,inner sep=6pt}
+]
+  % Left: B_0(M, w) = (K_3 x M) + z
+  \node[apex,label=above:{\footnotesize $z$ ($\deg_B = 3$)}] (z) at (0, 2.38) {};
+
+  \node[pinvtx,label=left:{\scriptsize $(0,w)$}] (w0) at (-1.35, 1.05) {};
+  \node[pinvtx] (w1) at (0, 1.05) {};
+  \node[font=\scriptsize,inner sep=1pt,above right=1pt and 1.5pt of w1] (w1lbl) {$(1,w)$};
+  \node[pinvtx,label=right:{\scriptsize $(2,w)$}] (w2) at (1.35, 1.05) {};
+
+  \node[vtx] (u0) at (-1.35, 0.0) {};
+  \node[vtx] (u1) at (0, 0.0) {};
+  \node[vtx] (u2) at (1.35, 0.0) {};
+
+  \draw[red!70!black,thick] (z) -- (w0) (z) -- (w1) (z) -- (w2);
+  \draw[black!55] (w0) -- (u1) (w0) -- (u2)
+                  (w1) -- (u0) (w1) -- (u2)
+                  (w2) -- (u0) (w2) -- (u1);
+
+  \node[font=\scriptsize,text=black!75] (sublbl) at (0, -0.48) {$K_3 \times M$ (triangle-free, uniquely $3$-col.)};
+  \begin{scope}[on background layer]
+    \node[box,fill=black!3,fit=(w0)(w2)(w1lbl)(u0)(u2)(sublbl),inner xsep=8pt,inner ysep=5pt] (prodbox) {};
+  \end{scope}
+  \node[font=\footnotesize\bfseries,below=5pt of prodbox] {Extension $B_0(M,w)$ and core $B$};
+
+  % Right: Fiber-collapse endomorphism F on K_3 x B
+  \node[draw=black!55,rounded corners=5pt,fill=blue!4,align=left,inner sep=7pt,text width=6.4cm,font=\small,right=3.35cm of prodbox,yshift=4pt] (rhs) {
+    \textbf{Fiber-collapse map on $K_3 \times B$:}\\[3pt]
+    Collapse fibers to layer $i \in \{0,1,2\}$:
+    \[
+      c_i(j, u) = (i, u), \qquad c_i(z) = z.
+    \]
+    Then $F(i, b) = \bigl(i,\, e(c_i(b))\bigr)$ is an endomorphism of $K_3 \times B$ identifying distinct vertices:
+    \[
+      F\bigl(0, (0, w)\bigr) = \bigl(0,\, e(0, w)\bigr) = F\bigl(0, (1, w)\bigr).
+    \]
+  };
+
+  % Middle arrow cleanly connecting box edges
+  \draw[->,thick,black!70,shorten >=6pt,shorten <=6pt]
+    (prodbox.east) -- node[above=2pt,font=\scriptsize]{retract $e \colon B_0 \to B$}
+                      node[below=2pt,font=\scriptsize]{multiply by $K_3$}
+    (prodbox.east -| rhs.west);
+\end{tikzpicture}
+\end{center}
+\vspace{4pt}
+
+\textbf{Three-step mechanism.}
+\emph{(1) Fiber pinning.}
+By Greenwell--Lov\'asz unique $3$-colourability, every proper $3$-colouring of $K_3 \times M$ uses all three colours on $K_3 \times \{w\}$.
+Adding $z$ forces $\chi(B_0) \ge 4$ without creating triangles, making $K_3$ and $B$ incomparable.
+Deleting $z$ or any $(j, w)$ restores $3$-colourability via the $K_3$-projection, so the core $B \subseteq B_0$ retains $z$ and all three vertices of $K_3 \times \{w\}$.
+\emph{(2) Low-degree indecomposability.}
+In any nontrivial direct factorization $G \cong R \times S$ of a connected non-bipartite core (even allowing loops in $R, S$, as in McKenzie's prime factorization theorem), neither factor can have a loop or a degree-$1$ vertex, forcing minimum degree at least $4$.
+Since $\deg_B(z) = 3$ and $\deg_{K_3} = 2$, both $B$ and $K_3$ are directly indecomposable.
+\emph{(3) Fiber collapse.}
+Because $(0, w)$ and $(1, w)$ persist in $B$, the twisted map $F(i, b) = (i, e(c_i(b)))$ is a non-injective endomorphism of $K_3 \times B$.
+
+\textbf{Scope and trust boundary.}
+The companion Research Note is purely conceptual with zero computer search, relying only on classical results of Greenwell--Lov\'asz (1974), Hell--Ne\v{s}et\v{r}il (1992), and Mycielski (1955).
+The entire disproof---Theorem~1, low-degree indecomposability allowing loops, and the Gr\"otzsch instantiation---is independently Lean-verified using only standard axioms at \url{https://doi.org/10.5281/zenodo.24878135}.
+
+\end{document}

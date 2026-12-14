@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Conjecture 3 of Okrasa and Rzążewski via Fiber-Pinned Direct Products"
+  description: "We disprove Conjecture 3 of Okrasa and Rzążewski (SIAM J. Comput., 2021; arXiv:1906.08371), which asserts that the direct product H₁ × H₂ of any two connected, directly indecomposable, homomorphically incomparable cores is again a core. Starting from any finite, connected, triangle-free simple graph M with chromatic number χ(M) ≥ 4 and any vertex w ∈ V(M), we adjoin a single vertex z to K₃ × M adjacent precisely to the fiber K₃ × w and pass to the core B of the resulting graph. Product-colouring rigidity of K₃ × M forces χ(B) ≥ 4 and pins z together with all three vertices of K₃ × w inside B. Consequently deg_B(z) = 3, which blocks any nontrivial direct factorization of B, whereas the pinned fiber allows a non-injective fiber-collapse endomorphism of K₃ × B. Taking M to be the 11-vertex Grötzsch graph yields a counterexample pair (K₃, B) with |V(B)| ≤ 34."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C15", "05C60", "05C76"]
+
+sources:
+  - title: "Disproof of Conjecture 3 of Okrasa and Rzążewski via Fiber-Pinned Direct Products"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/okrasa-rzazewski-product-cores"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/okrasa-rzazewski-product-cores/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Fine-grained complexity of the graph homomorphism problem for bounded-treewidth graphs"
+    authors:
+      - "Karolina Okrasa"
+      - "Paweł Rzążewski"
+    id: "arxiv:1906.08371"
+    type: "paper"
+    location: "https://arxiv.org/abs/1906.08371"
+    relationship: "background"
+    note: "Disproves Conjecture 3 (Section 5, arXiv:1906.08371v3, p. 19; published in SIAM J. Comput. 50(2) (2021), 487–508; extended abstract in SODA 2020), which conjectured that the direct product of any two connected, directly indecomposable, homomorphically incomparable cores is a core."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Proves ¬ ProductCoreConjecture (with answer := false): it is false that for all finite types V₁, V₂ and connected, directly indecomposable, homomorphically incomparable cores H₁ : SimpleGraph V₁ and H₂ : SimpleGraph V₂ (where Indecomposable quantifies over all finite symmetric binary relations r, s with possible loops), the direct product H₁ × H₂ is a core. Also proves the general fiber-pinning theorem (Theorem 1, theorem_fiberPinned_counterexample) for every finite connected triangle-free simple graph M with χ(M) ≥ 4 and the Grötzsch instantiation (Corollary 2, corollary_grotzsch_counterexample, with |V(H₁)| = 3 and |V(H₂)| ≤ 34). Independently verified using only standard Lean axioms (propext, Quot.sound, Classical.choice)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The language model Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at https://doi.org/10.5281/zenodo.24878135."
+
+fidelity:
+  divergences: "No divergence in statement, scope, or proof architecture: Theorem 1, Corollary 2, and Lemma 3 of the Research Note are all proved in Lean. The only expository difference is that the Research Note cites Greenwell–Lovász (1974), Hell–Nešetřil (1992), and Mycielski (1955) as classical shelf results, whereas the Lean modules prove finite core extraction (exists_core), Greenwell–Lovász fiber-colouring propagation (fiberPinned_not_three_colorable), and the connectivity, triangle-freeness, and non-3-colourability of the 11-vertex Grötzsch graph (Grotzsch.lean) directly from first principles."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "OkrasaRzazewski1906"
+  statements:
+    - source: "Disproof of Conjecture 3 of Okrasa and Rzążewski via Fiber-Pinned Direct Products"
+      lean: "OkrasaRzazewski1906.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
